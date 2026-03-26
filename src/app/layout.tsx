@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import './globals.css';
 import ThemeFromUrl from './theme-from-url';
 
@@ -11,7 +11,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className="bg-bg min-h-screen dark" suppressHydrationWarning>
-        <ThemeFromUrl />
+        <Suspense fallback={null}>
+          <ThemeFromUrl />
+        </Suspense>
         {children}
       </body>
     </html>
