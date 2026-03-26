@@ -7,7 +7,8 @@ import GameShell from '../GameShell';
 import type { DiceMode } from '../../hooks/useDiceGame';
 import { parseNum } from '../../hooks/useDiceGame';
 import { useUiStore } from '../../state/uiStore';
-import { clamp } from "framer-motion";
+
+const clamp = (n: number, min: number, max: number) => Math.min(Math.max(n, min), max);
 
 /**
  * New layout scaffold.
@@ -28,9 +29,21 @@ export default function DiceLayoutNew(props: DiceUiProps) {
     <GameShell
       leftPanel={
         <>
-          <div className="flex items-center justify-between">
-            <span className="text-lg font-bold text-white">Dice</span>
-            <span className="text-sm font-semibold text-muted">${props.balance.toFixed(2)}</span>
+          <div
+            style={{
+              fontFamily:
+                'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <div className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Dice</div>
+                <div className="text-[10px] text-muted/80">Neon layout</div>
+              </div>
+              <div className="rounded-full border border-border bg-surface2 px-3 py-1 text-xs font-semibold tabular-nums text-white">
+                ${props.balance.toFixed(2)}
+              </div>
+            </div>
           </div>
 
           <Tabs
@@ -40,8 +53,8 @@ export default function DiceLayoutNew(props: DiceUiProps) {
             fullWidth
             color="primary"
             classNames={{
-              tabList: 'bg-black/50 scrollbar-hide!',
-              tab: 'font-bold ',
+              tabList: 'bg-black/40 border border-border/60 rounded-xl p-1 scrollbar-hide!',
+              tab: 'font-bold data-[selected=true]:shadow-[0_0_24px_rgba(168,85,247,0.35)]',
               tabContent: 'text-white/80 font-bold group-data-[selected=true]:text-black',
             }}
             isDisabled={props.controlsLocked}
@@ -50,12 +63,18 @@ export default function DiceLayoutNew(props: DiceUiProps) {
             <Tab key="auto" title="Auto" />
           </Tabs>
 
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-muted">
-            <span>Amount</span>
-            <span>${props.betAmount.toFixed(2)}</span>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-border bg-black/25 px-3 py-2">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Bet</div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-white">${props.betAmount.toFixed(2)}</div>
+            </div>
+            <div className="rounded-xl border border-border bg-black/25 px-3 py-2 text-right">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Action</div>
+              <div className="mt-1 text-xs font-semibold text-muted">{props.primaryLabel}</div>
+            </div>
           </div>
 
-          <div className="flex min-h-12 items-stretch overflow-hidden rounded-lg border border-border bg-surface2">
+          <div className="flex min-h-12 items-stretch overflow-hidden rounded-xl border border-border bg-surface2">
             <Input
               type="number"
               value={String(props.betAmount)}
@@ -63,16 +82,16 @@ export default function DiceLayoutNew(props: DiceUiProps) {
               isDisabled={props.controlsLocked}
               classNames={{
                 base: 'min-w-0 flex-1',
-                inputWrapper: 'h-12 min-h-12 rounded-none border-none bg-transparent px-3 shadow-none',
-                input: 'text-lg font-medium text-white!',
+                inputWrapper:
+                  'h-12 min-h-12 rounded-none border-none bg-transparent px-3 shadow-none data-[hover=true]:bg-transparent group-data-[focus=true]:bg-transparent',
+                input: 'text-lg font-semibold text-white! tabular-nums',
               }}
             />
             <div className="flex shrink-0 items-center gap-1 border-l border-border pl-1 pr-2">
               <Button
                 size="sm"
-                variant="flat"
-                color="primary"
-                className="min-w-9 px-2 text-white"
+                variant="solid"
+                className="min-w-9 px-2 font-bold text-white bg-primary/10"
                 onPress={() => props.setBetAmount((v) => +(v / 2).toFixed(2))}
                 isDisabled={props.controlsLocked}
               >
@@ -80,9 +99,8 @@ export default function DiceLayoutNew(props: DiceUiProps) {
               </Button>
               <Button
                 size="sm"
-                variant="flat"
-                color="primary"
-                className="min-w-9 px-2 text-white"
+                variant="solid"
+                className="min-w-9 px-2 font-bold text-white bg-primary/10"
                 onPress={() => props.setBetAmount((v) => +(v * 2).toFixed(2))}
                 isDisabled={props.controlsLocked}
               >
@@ -90,9 +108,8 @@ export default function DiceLayoutNew(props: DiceUiProps) {
               </Button>
               <Button
                 size="sm"
-                variant="flat"
-                color="primary"
-                className="min-w-9 px-2 text-white"
+                variant="solid"
+                className="min-w-9 px-2 font-bold text-white bg-primary/10"
                 onPress={() => props.setBetAmount(props.balance)}
                 isDisabled={props.controlsLocked}
               >
@@ -101,14 +118,13 @@ export default function DiceLayoutNew(props: DiceUiProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-2 overflow-x-auto rounded-xl  bg-black/20 scrollbar-hide">
             {[1, 10, 100, 1000].map((n) => (
               <Button
                 key={n}
                 size="sm"
-                variant="flat"
-                color="primary"
-                className="font-bold text-white"
+                variant="solid"
+                className="shrink-0 font-extrabold bg-primary/10"
                 onPress={() => quickBet(n)}
                 isDisabled={props.controlsLocked}
               >
@@ -119,7 +135,7 @@ export default function DiceLayoutNew(props: DiceUiProps) {
 
           {!props.controlsLocked && (
             <div>
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">Client seed</div>
+              <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Client seed</div>
               <Input
                 size="sm"
                 value={props.clientSeedInput}
@@ -213,7 +229,9 @@ export default function DiceLayoutNew(props: DiceUiProps) {
 
           <Button
             color={props.primaryColor}
-            className={`font-bold ${props.primaryColor === 'danger' ? 'text-white' : 'text-black'}`}
+            variant={props.primaryColor === 'danger' ? 'solid' : 'shadow'}
+            radius="full"
+            className={`h-12 font-extrabold tracking-wide ${props.primaryColor === 'danger' ? 'text-white' : 'text-black'}`}
             onPress={props.primaryAction}
             isDisabled={props.loading && props.primaryColor !== 'danger'}
           >
@@ -223,71 +241,83 @@ export default function DiceLayoutNew(props: DiceUiProps) {
       }
       rightPanel={
         <>
-          <div className="flex items-center justify-center gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <Button
               size="sm"
-              variant={props.rollType === 'under' ? 'solid' : 'flat'}
+              variant={props.rollType === 'under' ? 'shadow' : 'bordered'}
               color={props.rollType === 'under' ? 'primary' : 'default'}
-              className={props.rollType === 'under' ? 'text-black' : ''}
+              className={`font-extrabold ${props.rollType === 'under' ? 'text-black' : 'text-white'}`}
               isDisabled={props.controlsLocked}
               onPress={() => {
                 props.setRollType('under');
                 props.setTarget((v) => clamp(v, 2, 95));
               }}
             >
-              Roll Under
+              UNDER
             </Button>
             <Button
               size="sm"
-              variant={props.rollType === 'over' ? 'solid' : 'flat'}
+              variant={props.rollType === 'over' ? 'shadow' : 'bordered'}
               color={props.rollType === 'over' ? 'primary' : 'default'}
-              className={props.rollType === 'over' ? 'text-black' : ''}
+              className={`font-extrabold ${props.rollType === 'over' ? 'text-black' : 'text-white'}`}
               isDisabled={props.controlsLocked}
               onPress={() => {
                 props.setRollType('over');
                 props.setTarget((v) => clamp(v, 4, 98));
               }}
             >
-              Roll Over
+              OVER
             </Button>
           </div>
 
-          <div className="rounded-xl border border-border bg-black/30 p-5 min-h-[300px] items-center flex-col flex justify-center">
-            <div className="mb-4 grid grid-cols-3 items-center text-center w-full">
+          <div className="min-h-[300px] flex flex-col justify-center relative overflow-hidden rounded-2xl border border-border bg-[url('/assets/images/dice.png')] p-5 bg-cover bg-center">
+            <div className="pointer-events-none absolute inset-0 opacity-60 bg-black/40" />
+
+            <div className="relative grid grid-cols-3 items-center text-center">
               <div>
-                <div className="text-5xl font-extrabold tabular-nums text-white">{props.target.toString().padStart(2, '0')}</div>
-                <div className="text-xs text-muted">{props.rollType === 'under' ? 'Roll Under' : 'Roll Over'}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">Target</div>
+                <div className="mt-1 text-5xl font-extrabold tabular-nums text-white">{props.target.toString().padStart(2, '0')}</div>
               </div>
-              <div className="text-4xl">🎲</div>
+              <div className="text-4xl drop-shadow-[0_0_18px_rgba(34,211,238,0.35)]">🎲</div>
               <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">Roll</div>
                 <div
-                  className={`text-5xl font-extrabold tabular-nums ${
+                  className={`mt-1 text-5xl font-extrabold tabular-nums ${
                     props.lastWin === true ? 'text-accent' : props.lastWin === false ? 'text-danger' : 'text-white'
                   }`}
                 >
                   {props.lastRoll != null ? props.lastRoll.toString().padStart(2, '0') : '—'}
                 </div>
-                <div className="text-xs text-muted">Lucky number</div>
               </div>
             </div>
 
-            <Slider
-              aria-label="Dice target"
-              minValue={props.minTarget}
-              maxValue={props.maxTarget}
-              value={props.target}
-              fillOffset={props.rollType === 'over' ? props.maxTarget : undefined}
-              onChange={(v) => {
-                const value = Number(v);
-                props.setTarget(value);
-                props.setFromChance(value);
-              }}
-              color="primary"
-              step={1}
-              className="px-2 w-full"
-              isDisabled={props.controlsLocked}
-            />
-            <div className="mt-2 text-center text-xs text-muted">Win range: {props.winRangeText}</div>
+            <div className="relative mt-5">
+              <Slider
+                aria-label="Dice target"
+                minValue={props.minTarget}
+                maxValue={props.maxTarget}
+                value={props.target}
+                fillOffset={props.rollType === 'over' ? props.maxTarget : undefined}
+                onChange={(v) => {
+                  const value = Number(v);
+                  props.setTarget(value);
+                  props.setFromChance(value);
+                }}
+                color="primary"
+                step={1}
+                className="px-1"
+                isDisabled={props.controlsLocked}
+                classNames={{
+                  track: 'h-3 bg-black/40',
+                  filler: `h-3 ${props.rollType === 'over' ? 'bg-gradient-to-r ' : 'bg-gradient-to-l '} from-purple-500 via-cyan-400 to-amber-300`,
+                  thumb:
+                    'size-6 border-2 border-white bg-black shadow-[0_0_0_6px_rgba(168,85,247,0.20)] data-[dragging=true]:shadow-[0_0_0_10px_rgba(34,211,238,0.18)]',
+                }}
+              />
+              <div className="mt-3 text-center text-xs font-semibold text-muted">
+                Win range <span className="text-white">{props.winRangeText}</span>
+              </div>
+            </div>
           </div>
 
           <div className="rounded-lg border border-border bg-surface2 px-4 py-2 text-center text-sm font-semibold text-white">
