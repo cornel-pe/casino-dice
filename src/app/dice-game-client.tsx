@@ -1,5 +1,37 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
+import DiceModals from '../components/modals/DiceModals';
+import DiceLayoutClassic from '../components/ui/DiceLayoutClassic';
+import DiceLayoutNew from '../components/ui/DiceLayoutNew';
+import { useDiceGame } from '../hooks/useDiceGame';
+
+export default function DiceGameClient() {
+  const searchParams = useSearchParams();
+  const token = searchParams.get('token');
+  const uiVariant = (searchParams.get('ui') || 'classic').toLowerCase();
+
+  const game = useDiceGame({ token });
+  const Layout = uiVariant === 'new' ? DiceLayoutNew : DiceLayoutClassic;
+
+  return (
+    <>
+      <Layout {...game} />
+      <DiceModals
+        fairnessCommit={game.fairnessCommit}
+        fairnessReveal={game.fairnessReveal}
+        onNotify={game.notify}
+        turboMode={game.turboMode}
+        setTurboMode={game.setTurboMode}
+        allSounds={game.allSounds}
+        setAllSounds={game.setAllSounds}
+      />
+    </>
+  );
+}
+/* LEGACY (pre-refactor) — kept temporarily for reference.
+'use client';
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -247,7 +279,9 @@ export default function DiceGameClient() {
   const primaryLabel =
     phase === 'idle' ? (mode === 'manual' ? 'Bet' : 'Start Auto Bet') : phase === 'awaitingRoll' ? 'Roll' : 'Play again';
 
-  return (
+  const uiVariant = (searchParams.get('ui') || 'classic').toLowerCase();
+
+  const renderClassic = () => (
     <>
       <GameShell
         leftPanel={
@@ -640,4 +674,9 @@ export default function DiceGameClient() {
       />
     </>
   );
+  // New layout scaffold: edit this function to change button positions/classNames/layout.
+  const renderNew = () => renderClassic();
+
+  return uiVariant === 'new' ? renderNew() : renderClassic();
 }
+*/

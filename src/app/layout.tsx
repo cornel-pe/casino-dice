@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import './globals.css';
+import ThemeFromUrl from './theme-from-url';
 
 export const metadata = {
   title: 'Dice',
@@ -10,6 +11,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className="bg-bg min-h-screen dark" suppressHydrationWarning>
+        <ThemeFromUrl />
         {children}
       </body>
     </html>

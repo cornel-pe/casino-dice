@@ -12,16 +12,32 @@
   --surface2: #1a2436;
   --border: #263247;
   --muted: #9aa9c7;
+  --primary: #ffe81a;
   --gold: #f4c542;
   --accent: #2dd4bf;
   --danger: #ef4444;
+}
+
+[data-theme='neon'] {
+  --background: #05000f;
+  --background-alt: #0a0720;
+  --foreground: #f5f3ff;
+  --bg: #090018;
+  --surface: #0e0628;
+  --surface2: #140b36;
+  --border: rgba(168, 85, 247, 0.25);
+  --muted: rgba(226, 232, 240, 0.7);
+  --primary: #a855f7;
+  --gold: #fbbf24;
+  --accent: #22d3ee;
+  --danger: #fb7185;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
-  --color-primary: rgb(255, 232, 26);
+  --color-primary: var(--primary);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface2: var(--surface2);
