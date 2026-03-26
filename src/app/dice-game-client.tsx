@@ -477,8 +477,8 @@ export default function DiceGameClient() {
               </Button>
             </div>
 
-            <div className="rounded-xl border border-border bg-black/30 p-5">
-              <div className="mb-4 grid grid-cols-3 items-center text-center">
+            <div className="rounded-xl border border-border bg-black/30 p-5 min-h-[300px] items-center flex-col flex justify-center">
+              <div className="mb-4 grid grid-cols-3 items-center text-center w-full">
                 <div>
                   <div className="text-5xl font-extrabold tabular-nums text-white">{target.toString().padStart(2, '0')}</div>
                   <div className="text-xs text-muted">{rollType === 'under' ? 'Roll Under' : 'Roll Over'}</div>
@@ -509,10 +509,10 @@ export default function DiceGameClient() {
                 }}
                 color="warning"
                 step={1}
-                className="px-2"
+                className="px-2 w-full"
                 isDisabled={controlsLocked}
               />
-              <div className="mt-2 text-center text-xs text-muted">Win range: {winRangeText}</div>
+              <div className="mt-2 w-full text-center text-xs text-muted">Win range: {winRangeText}</div>
             </div>
 
             <div className="rounded-lg border border-border bg-surface2 px-4 py-2 text-center text-sm font-semibold text-white">
@@ -531,6 +531,7 @@ export default function DiceGameClient() {
             onSettings={() => setShowSettings(true)}
           />
         }
+        
       />
 
       <Modal isOpen={showFairness} onOpenChange={setShowFairness} size="2xl" scrollBehavior="inside">
@@ -637,13 +638,6 @@ export default function DiceGameClient() {
           </>
         }
       />
-
-      {!token && (
-        <p className="mt-2 text-center text-[11px] text-muted">
-          For production, open this game from the casino platform with a session <span className="font-mono">token</span> in the
-          URL.
-        </p>
-      )}
     </>
   );
 }

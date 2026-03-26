@@ -52,6 +52,14 @@ export type DiceRollResponse = {
   fairness: DiceFairnessReveal;
 };
 
+export type MetaResponse = {
+  ok: true;
+  likes: number;
+  liked: boolean;
+  houseEdge?: number;
+  baseMultiplier?: number;
+};
+
 export const gameApi = {
   startRound: (
     token: string | undefined,
@@ -70,4 +78,6 @@ export const gameApi = {
 
   roll: (roundId: string) =>
     apiFetch<DiceRollResponse & { ok: true }>('POST', '/dice/round/roll', { roundId }),
+  like: (token?: string) => apiFetch<MetaResponse>('POST', '/mines/like', { token }),
+
 };
